@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>सहकारी संस्था - UI Template</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Custom styles for Cooperative UI Template */
+    :root{
+      --brand: #0d6efd; /* primary */
+      --accent:#0b5ed7;
+      --muted:#6c757d;
+    }
+    body{font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#f5f7fb;}
+    .sidebar{min-height:100vh; background:linear-gradient(180deg, #ffffff, #f8f9ff); border-right:1px solid #e9ecef}
+    .nav-item .nav-link{color:#495057}
+    .nav-item .nav-link.active{background:rgba(13,110,253,0.08); color:var(--brand); border-radius:6px}
+    .brand{font-weight:700; letter-spacing:0.2px}
+    .card-stat{background:linear-gradient(90deg,#ffffff,#f8fbff); border:1px solid #eef3ff}
+    .small-muted{font-size:0.85rem; color:var(--muted)}
+    .table thead th{border-bottom:2px solid #e9ecef}
+    .topbar{background:#fff; border-bottom:1px solid #eef2ff}
+    .profile-img{width:40px; height:40px; border-radius:50%; object-fit:cover}
+
+    /* Responsive tweaks */
+    @media (max-width:991px){
+      .sidebar{position:fixed; z-index:1030; transform:translateX(-105%); transition:transform .25s ease}
+      .sidebar.show{transform:translateX(0)}
+      .content-overlay{display:block; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:1020}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Page (Modal variant) -->
+<div class="container py-5" id="loginPage">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="row g-0">
+          <div class="col-md-5 d-none d-md-block bg-primary text-white p-4">
+            <h4 class="brand">सहकारी संस्था</h4>
+            <p class="small-muted">Integrated Cooperative Management System (ICMS)</p>
+            <div class="mt-4">
+              <i class="fa-solid fa-users-gear fa-2x"></i>
+            </div>
+          </div>
+          <div class="col-md-7 p-4">
+            <h5>Login to Dashboard</h5>
+            <p class="small-muted">Enter your credentials to access the admin panel.</p>
+            <form id="loginForm" class="gy-3">
+              <div class="mb-3">
+                <label class="form-label">Username or Member ID</label>
+                <input type="text" id="username" class="form-control" placeholder="e.g. MBR-1001" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Password" required>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" id="rememberMe">
+                  <label class="form-check-label small-muted" for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="small-muted">Forgot?</a>
+              </div>
+              <div class="d-grid">
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-right-to-bracket me-2"></i>Sign In</button>
+              </div>
+            </form>
+            <hr>
+            <div class="text-center small-muted">Demo credentials: <strong>admin / admin</strong></div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center small-muted mt-3">© Sahakari 2025</p>
+    </div>
+  </div>
+</div>
+
+<!-- Main App Layout -->
+<div id="app" class="d-none">
+  <div class="d-lg-flex">
+    <!-- Sidebar -->
+    <aside class="sidebar col-lg-2 p-3">
+      <div class="d-flex align-items-center mb-4">
+        <div class="me-2">
+          <img src="https://via.placeholder.com/44" alt="logo" class="rounded-circle">
+        </div>
+        <div>
+          <div class="brand">सहकारी संस्था</div>
+          <div class="small-muted">Dashboard</div>
+        </div>
+      </div>
+      <nav class="nav flex-column">
+        <a class="nav-link active" href="#" data-section="overview"><i class="fa-solid fa-chart-simple me-2"></i>Overview</a>
+        <a class="nav-link" href="#" data-section="members"><i class="fa-solid fa-user-group me-2"></i>Members</a>
+        <a class="nav-link" href="#" data-section="savings"><i class="fa-solid fa-piggy-bank me-2"></i>Savings</a>
+        <a class="nav-link" href="#" data-section="loans"><i class="fa-solid fa-hand-holding-dollar me-2"></i>Loans</a>
+        <a class="nav-link" href="#" data-section="accounts"><i class="fa-solid fa-book-open me-2"></i>Accounts</a>
+        <a class="nav-link" href="#" data-section="reports"><i class="fa-solid fa-file-lines me-2"></i>Reports</a>
+        <a class="nav-link" href="#" data-section="settings"><i class="fa-solid fa-gear me-2"></i>Settings</a>
+      </nav>
+      <div class="mt-4 small-muted">Version 1.0</div>
+    </aside>
+
+    <!-- Content Area -->
+    <main class="flex-grow-1">
+      <!-- Topbar -->
+      <div class="topbar d-flex justify-content-between align-items-center px-4 py-2">
+        <div class="d-flex align-items-center">
+          <button class="btn btn-sm btn-outline-secondary d-lg-none me-2" id="toggleSidebar"><i class="fa fa-bars"></i></button>
+          <h5 class="mb-0">Dashboard</h5>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end me-3 d-none d-md-block">
+            <div class="small-muted">Welcome back,</div>
+            <div><strong>Administrator</strong></div>
+          </div>
+          <div class="dropdown">
+            <a class="d-flex align-items-center text-decoration-none" href="#" data-bs-toggle="dropdown">
+              <img src="https://via.placeholder.com/40" class="profile-img me-2" alt="profile">
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" id="logoutBtn">Sign out</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div class="p-4">
+        <section id="overview" class="section">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <div class="card card-stat p-3">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="small-muted">Total Members</div>
+                    <h4 class="mb-0">1,256</h4>
+                  </div>
+                  <div><i class="fa-solid fa-users fa-2x text-muted"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card card-stat p-3">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="small-muted">Total Savings</div>
+                    <h4 class="mb-0"> NPR 25,430,100</h4>
+                  </div>
+                  <div><i class="fa-solid fa-piggy-bank fa-2x text-muted"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card card-stat p-3">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="small-muted">Active Loans</div>
+                    <h4 class="mb-0"> 432</h4>
+                  </div>
+                  <div><i class="fa-solid fa-hand-holding-dollar fa-2x text-muted"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card card-stat p-3">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="small-muted">Overdue</div>
+                    <h4 class="mb-0"> NPR 1,120,450</h4>
+                  </div>
+                  <div><i class="fa-solid fa-triangle-exclamation fa-2x text-muted"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mt-4 g-3">
+            <div class="col-lg-8">
+              <div class="card p-3">
+                <h6>Recent Transactions</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Member</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Ref</th>
+                      </tr>
+                    </thead>
+                    <tbody id="txnTable">
+                      <!-- demo rows inserted by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card p-3">
+                <h6>Quick Actions</h6>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-outline-primary" id="newMemberBtn"><i class="fa-solid fa-user-plus me-2"></i>Add Member</button>
+                  <button class="btn btn-outline-success" id="newSavingBtn"><i class="fa-solid fa-piggy-bank me-2"></i>New Saving</button>
+                  <button class="btn btn-outline-warning" id="newLoanBtn"><i class="fa-solid fa-hand-holding-dollar me-2"></i>New Loan</button>
+                </div>
+              </div>
+
+              <div class="card p-3 mt-3">
+                <h6>Notifications</h6>
+                <ul class="list-unstyled small-muted mb-0" id="notificationsList">
+                  <!-- filled by JS -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Members Section -->
+        <section id="members" class="section d-none">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5>Members</h5>
+              <div>
+                <input class="form-control form-control-sm d-inline-block" style="width:220px" placeholder="Search member..." id="memberSearch">
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Joined</th>
+                    <th>Balance</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="membersTable">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Placeholder Sections for Savings, Loans, Accounts -->
+        <section id="savings" class="section d-none"><div class="card p-3"><h5>Savings</h5><p class="small-muted">Savings module UI here.</p></div></section>
+        <section id="loans" class="section d-none"><div class="card p-3"><h5>Loans</h5><p class="small-muted">Loans module UI here.</p></div></section>
+        <section id="accounts" class="section d-none"><div class="card p-3"><h5>Accounts</h5><p class="small-muted">Accounting module UI here.</p></div></section>
+        <section id="reports" class="section d-none"><div class="card p-3"><h5>Reports</h5><p class="small-muted">Reports & exports.</p></div></section>
+        <section id="settings" class="section d-none"><div class="card p-3"><h5>Settings</h5><p class="small-muted">Application settings and roles.</p></div></section>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Optional overlay for mobile sidebar -->
+<div id="overlay" class="d-none"></div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Frontend-only demo behavior (no backend). Replace with real API calls later.
+
+const demoTxns = [
+  {date:'2025-11-18', member:'Ram BK', type:'Deposit', amount:'NPR 15,000', ref:'RCPT-1001'},
+  {date:'2025-11-17', member:'Sita Thapa', type:'Loan Disbursal', amount:'NPR 200,000', ref:'LN-501'},
+  {date:'2025-11-16', member:'Hari Sharma', type:'Withdrawal', amount:'NPR 5,000', ref:'WDL-223'},
+];
+
+const demoMembers = [
+  {id:'MBR-1001', name:'Ram BK', joined:'2023-02-12', balance:'NPR 45,000'},
+  {id:'MBR-1002', name:'Sita Thapa', joined:'2024-07-01', balance:'NPR 120,000'},
+  {id:'MBR-1003', name:'Hari Sharma', joined:'2022-11-05', balance:'NPR 5,400'},
+];
+
+const demoNotifs = [
+  'Loan due reminder: MBR-1002 — NPR 2,500 due on 2025-11-25',
+  'New member registered: MBR-1004 — Gita KC',
+];
+
+function renderTxns(){
+  const tbody = document.getElementById('txnTable');
+  tbody.innerHTML = demoTxns.map(t=>`<tr><td>${t.date}</td><td>${t.member}</td><td>${t.type}</td><td>${t.amount}</td><td>${t.ref}</td></tr>`).join('');
+}
+function renderMembers(){
+  const tbody = document.getElementById('membersTable');
+  tbody.innerHTML = demoMembers.map(m=>`<tr><td>${m.id}</td><td>${m.name}</td><td>${m.joined}</td><td>${m.balance}</td><td><button class='btn btn-sm btn-outline-primary me-1'>View</button><button class='btn btn-sm btn-outline-danger'>Block</button></td></tr>`).join('');
+}
+function renderNotifs(){
+  const el = document.getElementById('notificationsList');
+  el.innerHTML = demoNotifs.map(n=>`<li class='mb-2'>• ${n}</li>`).join('');
+}
+
+// Simple SPA navigation
+const navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(a=>a.addEventListener('click', (e)=>{
+  e.preventDefault();
+  navLinks.forEach(x=>x.classList.remove('active'));
+  a.classList.add('active');
+  const target = a.getAttribute('data-section');
+  document.querySelectorAll('.section').forEach(s=>s.classList.add('d-none'));
+  document.getElementById(target).classList.remove('d-none');
+}));
+
+// Sidebar mobile toggle
+const toggleBtn = document.getElementById('toggleSidebar');
+const sidebar = document.querySelector('.sidebar');
+const overlay = document.getElementById('overlay');
+if(toggleBtn){
+  toggleBtn.addEventListener('click', ()=>{
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('d-none');
+  });
+}
+overlay.addEventListener('click', ()=>{sidebar.classList.remove('show'); overlay.classList.add('d-none');});
+
+// Login handling (demo only)
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  // demo credential
+  if((user === 'admin' && pass === 'admin') || (user === 'MBR-1001' && pass === 'password')){
+    document.getElementById('loginPage').classList.add('d-none');
+    document.getElementById('app').classList.remove('d-none');
+    renderTxns(); renderMembers(); renderNotifs();
+    // show overview by default
+    document.getElementById('overview').classList.remove('d-none');
+  } else {
+    alert('Invalid credentials for demo. Try admin/admin');
+  }
+});
+
+// Logout
+document.getElementById('logoutBtn').addEventListener('click', function(e){
+  e.preventDefault();
+  document.getElementById('app').classList.add('d-none');
+  document.getElementById('loginPage').classList.remove('d-none');
+});
+
+// Quick action buttons (demo)
+document.getElementById('newMemberBtn').addEventListener('click', ()=>alert('Open Add Member modal (implement)'));
+document.getElementById('newSavingBtn').addEventListener('click', ()=>alert('Open New Saving modal (implement)'));
+document.getElementById('newLoanBtn').addEventListener('click', ()=>alert('Open New Loan modal (implement)'));
+
+// Member search
+document.getElementById('memberSearch').addEventListener('input', function(){
+  const q = this.value.toLowerCase();
+  const rows = document.querySelectorAll('#membersTable tr');
+  rows.forEach(r=>{ r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none'; });
+});
+
+</script>
+</body>
+</html>
